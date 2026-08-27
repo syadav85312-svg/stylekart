@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleKart - Fashion Store</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#282c3f;
+}
+
+/* NAVBAR */
+.navbar{
+  height:72px;
+  display:flex;
+  align-items:center;
+  padding:0 5%;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  position:sticky;
+  top:0;
+  background:white;
+  z-index:1000;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:800;
+  color:#ff3f6c;
+  margin-right:45px;
+}
+
+.nav-links{
+  display:flex;
+  gap:28px;
+  height:100%;
+  align-items:center;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#282c3f;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.search{
+  margin-left:auto;
+  width:300px;
+  background:#f5f5f6;
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  padding:10px 15px;
+}
+
+.search input{
+  border:none;
+  outline:none;
+  background:transparent;
+  width:100%;
+}
+
+.icons{
+  display:flex;
+  gap:22px;
+  margin-left:25px;
+}
+
+.icon{
+  text-align:center;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.icon span{
+  display:block;
+  font-size:20px;
+}
+
+/* HERO */
+.hero{
+  margin:25px 5%;
+  height:420px;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(110deg,#ffe0e8,#ffd2df,#f9e8ff);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:50px 7%;
+}
+
+.hero-text{
+  max-width:500px;
+}
+
+.hero-text p{
+  color:#ff3f6c;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.hero-text h1{
+  font-size:52px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero-text h1 span{
+  color:#ff3f6c;
+}
+
+.hero-text button{
+  border:none;
+  background:#ff3f6c;
+  color:white;
+  padding:14px 30px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.hero-image{
+  font-size:170px;
+}
+
+/* CATEGORIES */
+.section{
+  padding:30px 5%;
+}
+
+.section-title{
+  font-size:25px;
+  margin-bottom:25px;
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:18px;
+}
+
+.category{
+  height:150px;
+  border-radius:10px;
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  padding:15px;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(135deg,#222,#777);
+}
+
+.category:nth-child(2){background:linear-gradient(135deg,#7b4397,#dc2430)}
+.category:nth-child(3){background:linear-gradient(135deg,#134e5e,#71b280)}
+.category:nth-child(4){background:linear-gradient(135deg,#ee0979,#ff6a00)}
+.category:nth-child(5){background:linear-gradient(135deg,#4568dc,#b06ab3)}
+.category:nth-child(6){background:linear-gradient(135deg,#283c86,#45a247)}
+
+/* FILTERS */
+.filters{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+.filter-btn{
+  padding:9px 18px;
+  border:1px solid #ddd;
+  background:white;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.filter-btn:hover{
+  border-color:#ff3f6c;
+  color:#ff3f6c;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:22px;
+}
+
+.product{
+  border:1px solid #eee;
+  border-radius:8px;
+  overflow:hidden;
+  position:relative;
+  transition:.2s;
+  background:white;
+}
+
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.product-img{
+  height:280px;
+  background:linear-gradient(135deg,#eee,#ddd);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  position:relative;
+}
+
+.wishlist{
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:white;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 2px 8px #bbb;
+}
+
+.wishlist.active{
+  color:#ff3f6c;
+}
+
+.product-info{
+  padding:12px;
+}
+
+.product-info h3{
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.product-info p{
+  color:#777;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.price{
+  font-weight:bold;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#999;
+  margin-left:5px;
+  font-weight:normal;
+}
+
+.discount{
+  color:#ff905a;
+  font-size:12px;
+  margin-left:5px;
+}
+
+.rating{
+  display:inline-block;
+  background:#14958f;
+  color:white;
+  font-size:11px;
+  padding:4px 7px;
+  border-radius:3px;
+  margin-bottom:8px;
+}
+
+.add-cart{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border:1px solid #ff3f6c;
+  background:white;
+  color:#ff3f6c;
+  border-radius:4px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.add-cart:hover{
+  background:#ff3f6c;
+  color:white;
+}
+
+/* OFFER */
+.offer{
+  margin:35px 5%;
+  padding:35px;
+  background:#282c3f;
+  color:white;
+  border-radius:10px;
+  text-align:center;
+}
+
+.offer h2{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.offer span{
+  color:#ff3f6c;
+}
+
+/* CART */
+.cart-panel{
+  position:fixed;
+  right:-400px;
+  top:0;
+  width:380px;
+  height:100vh;
+  background:white;
+  z-index:2000;
+  box-shadow:-5px 0 20px rgba(0,0,0,.2);
+  padding:25px;
+  transition:.3s;
+  overflow-y:auto;
+}
+
+.cart-panel.open{
+  right:0;
+}
+
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+
+.close{
+  cursor:pointer;
+  font-size:24px;
+}
+
+.cart-item{
+  display:flex;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid #eee;
+}
+
+.cart-item-img{
+  width:70px;
+  height:70px;
+  background:#eee;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+}
+
+.cart-total{
+  margin-top:25px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.checkout{
+  width:100%;
+  padding:14px;
+  border:none;
+  background:#ff3f6c;
+  color:white;
+  margin-top:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  margin-top:50px;
+  background:#fafafa;
+  padding:45px 5%;
+  border-top:1px solid #eee;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+footer h3{
+  margin-bottom:15px;
+}
+
+footer p{
+  color:#777;
+  margin:8px 0;
+  font-size:14px;
+}
+
+.copyright{
+  margin-top:35px;
+  text-align:center;
+  color:#888;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .navbar{
+    padding:0 15px;
+  }
+
+  .logo{
+    margin-right:15px;
+  }
+
+  .search{
+    width:auto;
+    flex:1;
+  }
+
+  .icons{
+    gap:10px;
+    margin-left:10px;
+  }
+
+  .hero{
+    height:auto;
+    padding:40px 25px;
+  }
+
+  .hero-text h1{
+    font-size:38px;
+  }
+
+  .hero-image{
+    display:none;
+  }
+
+  .categories{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .product-img{
+    height:220px;
+  }
+
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:500px){
+
+  .logo{
+    font-size:22px;
+  }
+
+  .icons .icon span{
+    font-size:17px;
+  }
+
+  .icons .icon{
+    font-size:10px;
+  }
+
+  .categories{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .product-img{
+    height:180px;
+    font-size:70px;
+  }
+
+  .cart-panel{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+  <div class="logo">STYLEKART</div>
+
+  <div class="nav-links">
+    <a href="#men">MEN</a>
+    <a href="#women">WOMEN</a>
+    <a href="#kids">KIDS</a>
+    <a href="#beauty">BEAUTY</a>
+    <a href="#offers">OFFERS</a>
+  </div>
+
+  <div class="search">
+    🔍
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search for products..."
+      onkeyup="searchProducts()"
+    >
+  </div>
+
+  <div class="icons">
+
+    <div class="icon">
+      <span>👤</span>
+      Profile
+    </div>
+
+    <div class="icon">
+      <span>❤️</span>
+      Wishlist
+    </div>
+
+    <div class="icon" onclick="openCart()">
+      <span>🛍️</span>
+      Bag <b id="cartCount">0</b>
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-text">
+
+    <p>NEW SEASON • NEW STYLE</p>
+
+    <h1>
+      Fashion that
+      <span>defines you.</span>
+    </h1>
+
+    <p style="color:#555;letter-spacing:0">
+      Discover the latest trends at prices you'll love.
+    </p>
+
+    <button onclick="document.getElementById('products').scrollIntoView()">
+      SHOP NOW →
+    </button>
+
+  </div>
+
+  <div class="hero-image">
+    👗
+  </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section">
+
+  <h2 class="section-title">Shop By Category</h2>
+
+  <div class="categories">
+
+    <div class="category">👕 Men</div>
+    <div class="category">👗 Women</div>
+    <div class="category">👟 Footwear</div>
+    <div class="category">💄 Beauty</div>
+    <div class="category">👜 Accessories</div>
+    <div class="category">👶 Kids</div>
+
+  </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+  <h2 class="section-title">Trending Now</h2>
+
+  <div class="filters">
+
+    <button class="filter-btn" onclick="filterProducts('all')">
+      All
+    </button>
+
+    <button class="filter-btn" onclick="filterProducts('men')">
+      Men
+    </button>
+
+    <button class="filter-btn" onclick="filterProducts('women')">
+      Women
+    </button>
+
+    <button class="filter-btn" onclick="filterProducts('footwear')">
+      Footwear
+    </button>
+
+    <button class="filter-btn" onclick="filterProducts('accessories')">
+      Accessories
+    </button>
+
+  </div>
+
+
+  <div class="products" id="productGrid">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product" data-category="men">
+
+      <div class="product-img">
+
+        👕
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.4</div>
+
+        <h3>Urban Cotton Shirt</h3>
+
+        <p>Men • Casual Wear</p>
+
+        <span class="price">₹799</span>
+        <span class="old-price">₹1,499</span>
+        <span class="discount">47% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Urban Cotton Shirt',799,'👕')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product" data-category="women">
+
+      <div class="product-img">
+
+        👗
+
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.6</div>
+
+        <h3>Elegant Summer Dress</h3>
+
+        <p>Women • Dresses</p>
+
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹2,499</span>
+        <span class="discount">48% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Elegant Summer Dress',1299,'👗')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product" data-category="footwear">
+
+      <div class="product-img">
+
+        👟
+
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.5</div>
+
+        <h3>Street Runner Sneakers</h3>
+
+        <p>Unisex • Sneakers</p>
+
+        <span class="price">₹1,599</span>
+        <span class="old-price">₹2,999</span>
+        <span class="discount">47% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Street Runner Sneakers',1599,'👟')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product" data-category="accessories">
+
+      <div class="product-img">
+
+        👜
+
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.3</div>
+
+        <h3>Classic Shoulder Bag</h3>
+
+        <p>Women • Bags</p>
+
+        <span class="price">₹999</span>
+        <span class="old-price">₹1,899</span>
+        <span class="discount">47% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Classic Shoulder Bag',999,'👜')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product" data-category="men">
+
+      <div class="product-img">
+
+        👖
+
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.2</div>
+
+        <h3>Relaxed Fit Jeans</h3>
+
+        <p>Men • Denim</p>
+
+        <span class="price">₹1,099</span>
+        <span class="old-price">₹1,999</span>
+        <span class="discount">45% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Relaxed Fit Jeans',1099,'👖')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product" data-category="women">
+
+      <div class="product-img">
+
+        👚
+
+        <div
+          class="wishlist"
+          onclick="toggleWishlist(this)"
+        >
+          ♡
+        </div>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="rating">⭐ 4.5</div>
+
+        <h3>Premium Crop Top</h3>
+
+        <p>Women • Tops</p>
+
+        <span class="price">₹699</span>
+        <span class="old-price">₹1,299</span>
+        <span class="discount">46% OFF</span>
+
+        <button
+          class="add-cart"
+          onclick="addToCart('Premium Crop Top',699,'👚')"
+        >
+          ADD TO BAG
+        </button>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- OFFER -->
+
+<section class="offer" id="offers">
+
+  <h2>FLAT <span>50% OFF</span></h2>
+
+  <p>On selected styles • Limited time only</p>
+
+</section>
+
+
+<!-- CART -->
+
+<div class="cart-panel" id="cartPanel">
+
+  <div class="cart-header">
+
+    <h2>Your Bag</h2>
+
+    <span
+      class="close"
+      onclick="closeCart()"
+    >
+      ×
+    </span>
+
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    Total: ₹<span id="cartTotal">0</span>
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    PLACE ORDER
+  </button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+      <h3>ONLINE SHOPPING</h3>
+      <p>Men</p>
+      <p>Women</p>
+      <p>Kids</p>
+      <p>Beauty</p>
+      <p>Footwear</p>
+    </div>
+
+    <div>
+      <h3>CUSTOMER POLICY</h3>
+      <p>Contact Us</p>
+      <p>FAQ</p>
+      <p>Returns</p>
+      <p>Shipping</p>
+      <p>Terms & Conditions</p>
+    </div>
+
+    <div>
+      <h3>ABOUT STYLEKART</h3>
+      <p>About Us</p>
+      <p>Careers</p>
+      <p>Privacy Policy</p>
+      <p>Store Locator</p>
+    </div>
+
+    <div>
+      <h3>EXPERIENCE STYLEKART</h3>
+      <p>📱 Download our app</p>
+      <p>📸 Follow us on Instagram</p>
+      <p>▶️ YouTube</p>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 StyleKart. All rights reserved.
+  </div>
+
+</footer>
+
+
+<script>
+
+let cart = [];
+
+
+/* ADD TO CART */
+
+function addToCart(name,price,image){
+
+  cart.push({
+    name:name,
+    price:price,
+    image:image
+  });
+
+  updateCart();
+
+  alert(name + " added to your bag!");
+
+}
+
+
+/* UPDATE CART */
+
+function updateCart(){
+
+  document.getElementById("cartCount").innerText = cart.length;
+
+  const container =
+    document.getElementById("cartItems");
+
+  container.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((item,index)=>{
+
+    total += item.price;
+
+    container.innerHTML += `
+
+      <div class="cart-item">
+
+        <div class="cart-item-img">
+          ${item.image}
+        </div>
+
+        <div>
+
+          <h4>${item.name}</h4>
+
+          <p>₹${item.price}</p>
+
+          <button
+            onclick="removeCart(${index})"
+            style="border:none;background:none;color:#ff3f6c;cursor:pointer"
+          >
+            Remove
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("cartTotal").innerText =
+    total;
+
+}
+
+
+/* REMOVE CART */
+
+function removeCart(index){
+
+  cart.splice(index,1);
+
+  updateCart();
+
+}
+
+
+/* OPEN CART */
+
+function openCart(){
+
+  document
+    .getElementById("cartPanel")
+    .classList
+    .add("open");
+
+}
+
+
+/* CLOSE CART */
+
+function closeCart(){
+
+  document
+    .getElementById("cartPanel")
+    .classList
+    .remove("open");
+
+}
+
+
+/* WISHLIST */
+
+function toggleWishlist(element){
+
+  element.classList.toggle("active");
+
+  if(element.classList.contains("active")){
+
+    element.innerText="♥";
+
+  }else{
+
+    element.innerText="♡";
+
+  }
+
+}
+
+
+/* SEARCH */
+
+function searchProducts(){
+
+  const search =
+    document
+      .getElementById("searchInput")
+      .value
+      .toLowerCase();
+
+  const products =
+    document.querySelectorAll(".product");
+
+  products.forEach(product=>{
+
+    const text =
+      product.innerText.toLowerCase();
+
+    if(text.includes(search)){
+
+      product.style.display="block";
+
+    }else{
+
+      product.style.display="none";
+
+    }
+
+  });
+
+}
+
+
+/* FILTER */
+
+function filterProducts(category){
+
+  const products =
+    document.querySelectorAll(".product");
+
+  products.forEach(product=>{
+
+    if(
+      category==="all" ||
+      product.dataset.category===category
+    ){
+
+      product.style.display="block";
+
+    }else{
+
+      product.style.display="none";
+
+    }
+
+  });
+
+}
+
+
+/* CHECKOUT */
+
+function checkout(){
+
+  if(cart.length===0){
+
+    alert("Your bag is empty!");
+
+    return;
+
+  }
+
+  alert(
+    "Order system demo! Connect a payment gateway and backend to accept real orders."
+  );
+
+}
+
+</script>
+
+</body>
+</html>
